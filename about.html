@@ -1,81 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
-<head> 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feedin.net</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Kablammo&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="about.css">
-
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Feedin Restaurant</title>
+  <meta name="description" content="Learn about Feedin Restaurant in Lagos, our Nigerian culinary roots, and our kitchen values.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-    <header>
-        <nav>
-          <div class="logo"><img src = "ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Logo"></div>
-            <div class="links">
-             <a href="index.html">HOME</a>
-             <a href="menu.html">MENU</a>
-             <a href="about.html">ABOUT</a>
-             <a href="gallery.html">GALLERY</a>
-             <a href="https://wa.link/175p5r">CONTACT</a>
-           </div>
-        </nav>
-    </header>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link title-1">
+          <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+          <span>Feedin</span>
+        </a>
 
-    <h1>About <span class="highlight">Feedin</span></h1>
-    <p>At <span class="highlight">Feedin</span>, food is more than a meal — it’s a celebration of culture, community, and unforgettable flavor.</p>
-    <p>Founded with a passion for authentic Nigerian cuisine, Feedin was created to bring people together around the rich tastes of home. From the smoky aroma of party jollof rice to the comforting warmth of freshly prepared soups and swallows, every dish is crafted with care, tradition, and bold African spices.</p>
-    <p>We believe great food tells a story. That’s why we stay true to time-honored recipes while adding our own signature touch. Whether it’s tender grilled suya, perfectly fried plantain, or a steaming bowl of egusi, each plate reflects our commitment to quality ingredients and authentic preparation.</p>
-    <p>At Feedin, we don’t just serve food —
-we serve comfort, heritage, and moments shared around the table.</p>
-    <p>Our mission is simple:
-<span class="highlight">Authentic flavor. Every bite.</span></p>
-    <p>Join us at Feedin and experience the true taste of Nigeria — where every meal feels like home.</p>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link title-4">Home</a>
+          <a href="menu.html" class="nav-link title-4">Menu</a>
+          <a href="about.html" class="nav-link title-4 active">About</a>
+          <a href="gallery.html" class="nav-link title-4">Gallery</a>
+          <a href="order.html" class="nav-link title-4">Sign in</a>
+        </div>
 
-
-
-
-  
-<footer class="footer">
-  <div class="footer-container">
-
-
-    <div class="footer-brand">
-      <h2>Feedin</h2>
-      <p>Authentic Flavor. Every Bite.</p>
+        <div class="nav-action-wrap">
+          <a href="menu.html" class="btn btn-primary button-sm">Order now</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+              <line x1="40" y1="128" x2="216" y2="128"/>
+              <line x1="40" y1="64" x2="216" y2="64"/>
+              <line x1="40" y1="192" x2="216" y2="192"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
     </div>
 
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="Feedin.html">Home</a></li>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-      </ul>
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="index.html" class="nav-link title-3">Home</a>
+      <a href="menu.html" class="nav-link title-3">Menu</a>
+      <a href="about.html" class="nav-link title-3 active">About</a>
+      <a href="gallery.html" class="nav-link title-3">Gallery</a>
+      <a href="order.html" class="nav-link title-3">Sign in</a>
     </div>
+    <div class="divider"></div>
+  </header>
 
-    
-    <div class="contact">
-      <h3>Contact</h3>
-      <p> Lagos, Nigeria</p>
-      <p>+234 800 000 0000</p>
-      <p> info@feedin.com</p>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-copy">
+            <h1 class="heading-1 hero-heading">About Feedin<br>Authentic Nigerian flavor</h1>
+            <p class="body-3" style="color: var(--color-text-secondary);">At Feedin, food is more than a meal. It is a celebration of culture, community, and honest flavor.</p>
+            <p class="body-3" style="color: var(--color-text-secondary);">Founded with a passion for authentic Nigerian cooking, Feedin was created to bring people together around the tastes of home. From the smoky aroma of party jollof rice to freshly prepared soups and swallows, every dish is crafted with care, tradition, and bold African spices.</p>
+            <p class="body-3" style="color: var(--color-text-secondary);">We believe great food tells a story. We stay true to time honored recipes while adding our own signature touch across grilled suya, fried plantain, and steaming bowls of egusi soup.</p>
+            <div class="hero-actions">
+              <a href="menu.html" class="btn btn-primary button-md">Explore menu</a>
+              <a href="https://wa.link/175p5r" target="_blank" rel="noopener noreferrer" class="btn btn-secondary button-md">Chat on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="founder-media">
+            <img src="IMG_7215.jpg" alt="Chime Victor, Founder of Feedin Restaurant" referrerPolicy="no-referrer" data-fallback>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <h2 class="heading-2">What guides our kitchen</h2>
+            <p class="body-3" style="color: var(--color-text-secondary);">Our mission is simple: authentic flavor in every bite, prepared fresh every single day.</p>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <article class="card">
+            <h3 class="title-1">Time honored recipes</h3>
+            <p class="body-6" style="color: var(--color-text-secondary);">Every soup, rice pot, and pepper sauce follows classic regional techniques passed down through family kitchens across Nigeria.</p>
+          </article>
+
+          <article class="card">
+            <h3 class="title-1">Fresh daily ingredients</h3>
+            <p class="body-6" style="color: var(--color-text-secondary);">Leafy greens, ripe tomatoes, fresh fish, and aromatic spices are sourced and prepped each morning before service opens.</p>
+          </article>
+
+          <article class="card">
+            <h3 class="title-1">Warm Lagos hospitality</h3>
+            <p class="body-6" style="color: var(--color-text-secondary);">Whether ordering lunch for one or platters for a weekend gathering, every plate is packed with care and ready to share.</p>
+          </article>
+
+          <article class="card">
+            <h3 class="title-1">Direct kitchen ordering</h3>
+            <p class="body-6" style="color: var(--color-text-secondary);">Skip extra steps. Build your bag on our menu and send your order directly to our team on WhatsApp in seconds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="divider"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-link title-1">
+            <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+            <span>Feedin</span>
+          </a>
+          <p class="body-6" style="color: var(--color-text-secondary); max-width: 280px;">Authentic Nigerian flavor cooked fresh every day in Lagos.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Pages</h3>
+          <ul class="footer-list">
+            <li><a class="footer-link body-6" href="index.html">Home</a></li>
+            <li><a class="footer-link body-6" href="menu.html">Menu</a></li>
+            <li><a class="footer-link body-6" href="about.html">About</a></li>
+            <li><a class="footer-link body-6" href="gallery.html">Gallery</a></li>
+            <li><a class="footer-link body-6" href="foundations.html">Design system</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Contact</h3>
+          <ul class="footer-list body-6" style="color: var(--color-text-secondary);">
+            <li>Lagos, Nigeria</li>
+            <li class="mono-num">+234 800 000 0000</li>
+            <li><a class="footer-link" href="mailto:info@feedin.com">info@feedin.com</a></li>
+            <li><a class="footer-link" href="https://wa.link/175p5r" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Opening hours</h3>
+          <ul class="footer-list body-6" style="color: var(--color-text-secondary);">
+            <li>Mon to Fri: 10am to 10pm</li>
+            <li>Sat to Sun: 12pm to 11pm</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-bottom">
+        <p class="caption-2" style="color: var(--color-text-tertiary);">2026 Feedin Restaurant. All rights reserved.</p>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-opt caption-3" data-theme-opt="dark" aria-pressed="true">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <path d="M216.7,152.6A91.9,91.9,0,0,1,103.4,39.3h0A92,92,0,1,0,216.7,152.6Z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-opt caption-3" data-theme-opt="light" aria-pressed="false">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <circle cx="128" cy="128" r="60"/>
+              <line x1="128" y1="36" x2="128" y2="16"/>
+              <line x1="128" y1="220" x2="128" y2="240"/>
+              <line x1="36" y1="128" x2="16" y2="128"/>
+              <line x1="220" y1="128" x2="240" y2="128"/>
+            </svg>
+            <span>Light</span>
+          </button>
+        </div>
+      </div>
     </div>
-
-
-    <div class="hours">
-      <h3>Opening Hours</h3>
-      <p>Mon - Fri: 10am - 10pm</p>
-      <p>Sat - Sun: 12pm - 11pm</p>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2026 Feedin. All Rights Reserved.</p>
-  </div>
-</footer>
+  </footer>
 </body>
+</html>

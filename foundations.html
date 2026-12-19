@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design system | Feedin Restaurant</title>
+  <meta name="description" content="Live token foundations for Feedin Restaurant covering Core Colors, Light and Dark Color System aliases, spacing, radius, text styles, and button states.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link title-1">
+          <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+          <span>Feedin</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html" class="nav-link title-4">Home</a>
+          <a href="menu.html" class="nav-link title-4">Menu</a>
+          <a href="about.html" class="nav-link title-4">About</a>
+          <a href="gallery.html" class="nav-link title-4">Gallery</a>
+          <a href="order.html" class="nav-link title-4">Sign in</a>
+        </div>
+
+        <div class="nav-action-wrap">
+          <a href="menu.html" class="btn btn-primary button-sm">Order now</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+              <line x1="40" y1="128" x2="216" y2="128"/>
+              <line x1="40" y1="64" x2="216" y2="64"/>
+              <line x1="40" y1="192" x2="216" y2="192"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="index.html" class="nav-link title-3">Home</a>
+      <a href="menu.html" class="nav-link title-3">Menu</a>
+      <a href="about.html" class="nav-link title-3">About</a>
+      <a href="gallery.html" class="nav-link title-3">Gallery</a>
+      <a href="order.html" class="nav-link title-3">Sign in</a>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container found-section">
+        <div class="section-heading-group">
+          <h1 class="heading-1 hero-heading">Foundations<br>Feedin design tokens</h1>
+          <p class="body-3 hero-sub">Every swatch, spacing bar, radius sample, text style, and button state below is bound directly to the live CSS custom properties powering this site.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Core Colors -->
+    <section class="section">
+      <div class="container found-section">
+        <div class="section-heading-group">
+          <h2 class="heading-3">Core Colors</h2>
+          <p class="body-6" style="color: var(--color-text-secondary);">Layer 1 raw palettes. Components never reference these directly.</p>
+        </div>
+        <div id="core-colors-root" class="found-section"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Color System: Light and Dark side by side -->
+    <section class="section">
+      <div class="container found-section">
+        <div class="section-heading-group">
+          <h2 class="heading-3">Color System</h2>
+          <p class="body-6" style="color: var(--color-text-secondary);">Layer 2 semantic aliases shown side by side in Dark and Light modes.</p>
+        </div>
+        <div class="mode-columns">
+          <div class="mode-panel" data-theme="dark">
+            <h3 class="title-1">Dark mode</h3>
+            <div class="divider"></div>
+            <div id="semantic-dark" class="scale-list"></div>
+          </div>
+          <div class="mode-panel" data-theme="light">
+            <h3 class="title-1">Light mode</h3>
+            <div class="divider"></div>
+            <div id="semantic-light" class="scale-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Spacing -->
+    <section class="section">
+      <div class="container found-section">
+        <div class="section-heading-group">
+          <h2 class="heading-3">Spacing scale</h2>
+          <p class="body-6" style="color: var(--color-text-secondary);">Fixed spacing tokens used for all padding and gaps.</p>
+        </div>
+        <div id="spacing-root" class="scale-list"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Radius -->
+    <section class="section">
+      <div class="container found-section">
+        <div class="section-heading-group">
+          <h2 class="heading-3">Radius scale</h2>
+          <p class="body-6" style="color: var(--color-text-secondary);">Tailwind corner radius tokens following nested radius math.</p>
+        </div>
+        <div id="radius-root" class="radius-grid"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Text Styles -->
+    <section class="section">
+      <div class="container found-section">
+        <div class="section-heading-group">
+          <h2 class="heading-3">Text styles</h2>
+          <p class="body-6" style="color: var(--color-text-secondary);">Plus Jakarta Sans across the Tailwind type scale with Geist Mono reserved for tabular numerals.</p>
+        </div>
+        <div id="type-root" class="scale-list"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Buttons 5 Types x 5 States -->
+    <section class="section">
+      <div class="container found-section">
+        <div class="section-heading-group">
+          <h2 class="heading-3">Button matrix</h2>
+          <p class="body-6" style="color: var(--color-text-secondary);">Five semantic types across Default, Hover, Pressed, Focus, and Disabled states (25 variants).</p>
+        </div>
+        <div class="matrix-wrap">
+          <div class="matrix-grid" id="button-matrix"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="divider"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <p class="caption-2" style="color: var(--color-text-tertiary);">2026 Feedin Restaurant. All rights reserved.</p>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-opt caption-3" data-theme-opt="dark" aria-pressed="true">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <path d="M216.7,152.6A91.9,91.9,0,0,1,103.4,39.3h0A92,92,0,1,0,216.7,152.6Z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-opt caption-3" data-theme-opt="light" aria-pressed="false">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <circle cx="128" cy="128" r="60"/>
+              <line x1="128" y1="36" x2="128" y2="16"/>
+              <line x1="128" y1="220" x2="128" y2="240"/>
+              <line x1="36" y1="128" x2="16" y2="128"/>
+              <line x1="220" y1="128" x2="240" y2="128"/>
+            </svg>
+            <span>Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const palettes = [
+        { name: 'Primary', prefix: 'primary', steps: ['00','50','100','150','200','300','350','400','450','500','600','700','800','850','900','950','1000'] },
+        { name: 'Secondary', prefix: 'secondary', steps: ['00','50','100','150','200','300','400','500','600','700','800','850','900','950','1000'] },
+        { name: 'Accent', prefix: 'accent', steps: ['00','50','100','150','200','300','400','500','600','700','800','850','900','950','1000'] },
+        { name: 'Grayscale', prefix: 'gray', steps: ['00','50','100','150','200','250','300','400','450','500','600','700','750','800','850','870','900','950','1000'] },
+        { name: 'Red', prefix: 'red', steps: ['00','50','100','150','200','300','400','500','600','700','800','850','900','950','1000'] },
+        { name: 'Green', prefix: 'green', steps: ['00','50','100','150','200','300','400','500','600','700','800','850','900','950','1000'] },
+        { name: 'Yellow', prefix: 'yellow', steps: ['00','50','100','150','200','300','400','500','600','700','800','850','900','950','1000'] },
+        { name: 'Grayscale Alpha', prefix: 'gray-alpha', steps: ['700-16','700-24','700-40','700-64','700-80'] }
+      ];
+
+      const coreRoot = document.getElementById('core-colors-root');
+      palettes.forEach((pal) => {
+        const block = document.createElement('div');
+        block.style.display = 'flex';
+        block.style.flexDirection = 'column';
+        block.style.gap = 'var(--spacing-100)';
+
+        const title = document.createElement('h3');
+        title.className = 'title-2';
+        title.textContent = pal.name;
+        block.appendChild(title);
+
+        const row = document.createElement('div');
+        row.className = 'swatch-row';
+        pal.steps.forEach((step) => {
+          const varName = `--core-${pal.prefix}-${step}`;
+          const item = document.createElement('div');
+          item.className = 'swatch-item';
+          item.innerHTML = `
+            <div class="swatch-box" style="background-color: var(${varName});"></div>
+            <span class="caption-4 mono-num">${step}</span>`;
+          row.appendChild(item);
+        });
+        block.appendChild(row);
+        coreRoot.appendChild(block);
+      });
+
+      const semanticTokens = [
+        { token: 'Surface/Primary', var: '--color-surface-primary', darkAlias: 'Grayscale/870', lightAlias: 'Grayscale/00' },
+        { token: 'Surface/Primary-subtle', var: '--color-surface-primary-subtle', darkAlias: 'Grayscale/850', lightAlias: 'Grayscale/50' },
+        { token: 'Surface/Secondary', var: '--color-surface-secondary', darkAlias: 'Grayscale/800', lightAlias: 'Grayscale/50' },
+        { token: 'Border/Primary', var: '--color-border-primary', darkAlias: 'Grayscale/750', lightAlias: 'Grayscale/150' },
+        { token: 'Border/Action-Primary', var: '--color-border-action-primary', darkAlias: 'Primary/400', lightAlias: 'Primary/500' },
+        { token: 'Action/Primary', var: '--color-action-primary', darkAlias: 'Primary/500', lightAlias: 'Primary/500' },
+        { token: 'Action/Primary-Hover', var: '--color-action-primary-hover', darkAlias: 'Primary/700', lightAlias: 'Primary/600' },
+        { token: 'Action/Secondary', var: '--color-action-secondary', darkAlias: 'Grayscale/750', lightAlias: 'Grayscale/100' },
+        { token: 'Action/Error', var: '--color-action-error', darkAlias: 'Red/700', lightAlias: 'Red/700' },
+        { token: 'Action/Warning', var: '--color-action-warning', darkAlias: 'Yellow/400', lightAlias: 'Yellow/300' },
+        { token: 'Text/Primary', var: '--color-text-primary', darkAlias: 'Grayscale/50', lightAlias: 'Grayscale/870' },
+        { token: 'Text/Secondary', var: '--color-text-secondary', darkAlias: 'Grayscale/200', lightAlias: 'Grayscale/700' },
+        { token: 'Text/Info', var: '--color-text-info', darkAlias: 'Primary/350', lightAlias: 'Primary/600' },
+        { token: 'Icon/Default', var: '--color-icon-default', darkAlias: 'Grayscale/50', lightAlias: 'Grayscale/870' },
+        { token: 'Icon/Success', var: '--color-icon-success', darkAlias: 'Green/300', lightAlias: 'Green/700' },
+        { token: 'Overlay/lg', var: '--color-overlay-lg', darkAlias: 'Grayscale-Alpha/700-64', lightAlias: 'Grayscale-Alpha/700-64' }
+      ];
+
+      function populateSemantic(elId, key) {
+        const host = document.getElementById(elId);
+        semanticTokens.forEach((t, i) => {
+          const row = document.createElement('div');
+          row.className = 'semantic-row';
+          row.innerHTML = `
+            <div style="display:flex;align-items:center;gap:var(--spacing-100);min-width:0;">
+              <div class="semantic-chip" style="background-color: var(${t.var});"></div>
+              <span class="caption-3" style="color:var(--color-text-primary);">${t.token}</span>
+            </div>
+            <span class="caption-5 mono-num" style="color:var(--color-text-tertiary);">${t[key]}</span>`;
+          host.appendChild(row);
+          if (i < semanticTokens.length - 1) {
+            const div = document.createElement('div');
+            div.className = 'divider';
+            host.appendChild(div);
+          }
+        });
+      }
+      populateSemantic('semantic-dark', 'darkAlias');
+      populateSemantic('semantic-light', 'lightAlias');
+
+      const spacings = [
+        ['spacing/0', '--spacing-0', '0px'],
+        ['spacing/25', '--spacing-25', '2px'],
+        ['spacing/50', '--spacing-50', '4px'],
+        ['spacing/75', '--spacing-75', '8px'],
+        ['spacing/100', '--spacing-100', '12px'],
+        ['spacing/200', '--spacing-200', '16px'],
+        ['spacing/300', '--spacing-300', '24px'],
+        ['spacing/400', '--spacing-400', '32px'],
+        ['spacing/500', '--spacing-500', '40px'],
+        ['spacing/600', '--spacing-600', '48px'],
+        ['spacing/700', '--spacing-700', '64px'],
+        ['spacing/800', '--spacing-800', '80px'],
+        ['spacing/900', '--spacing-900', '96px']
+      ];
+      const spacingRoot = document.getElementById('spacing-root');
+      spacings.forEach(([label, cssVar, px]) => {
+        const row = document.createElement('div');
+        row.className = 'scale-row';
+        row.innerHTML = `
+          <span class="caption-3">${label}</span>
+          <span class="caption-4 mono-num" style="color:var(--color-text-tertiary);">${px}</span>
+          <div class="scale-bar" style="width: var(${cssVar});"></div>`;
+        spacingRoot.appendChild(row);
+      });
+
+      const radii = [
+        ['radius/0', '--radius-0', '0px'],
+        ['radius/2', '--radius-2', '2px'],
+        ['radius/4', '--radius-4', '4px'],
+        ['radius/6', '--radius-6', '6px'],
+        ['radius/8', '--radius-8', '8px'],
+        ['radius/12', '--radius-12', '12px'],
+        ['radius/16', '--radius-16', '16px'],
+        ['radius/24', '--radius-24', '24px'],
+        ['radius/full', '--radius-full', '9999px']
+      ];
+      const radiusRoot = document.getElementById('radius-root');
+      radii.forEach(([label, cssVar, px]) => {
+        const sample = document.createElement('div');
+        sample.className = 'radius-sample';
+        sample.innerHTML = `
+          <div class="radius-box" style="border-radius: var(${cssVar});"></div>
+          <span class="caption-4">${label}</span>
+          <span class="caption-5 mono-num" style="color:var(--color-text-tertiary);">${px}</span>`;
+        radiusRoot.appendChild(sample);
+      });
+
+      const styles = [
+        ['Heading / Heading 1', 'heading-1', '60 / 60 · 400'],
+        ['Heading / Heading 2', 'heading-2', '48 / 48 · 400'],
+        ['Heading / Heading 3', 'heading-3', '36 / 40 · 400'],
+        ['Heading / Heading 4', 'heading-4', '30 / 36 · 400'],
+        ['Heading / Heading 5', 'heading-5', '24 / 32 · 400'],
+        ['Heading / Heading 6', 'heading-6', '20 / 28 · 400'],
+        ['Title / Title 1', 'title-1', '20 / 28 · 500'],
+        ['Title / Title 2', 'title-2', '18 / 28 · 500'],
+        ['Title / Title 3', 'title-3', '16 / 24 · 500'],
+        ['Title / Title 4', 'title-4', '14 / 20 · 500'],
+        ['Title / Title 5', 'title-5', '12 / 16 · 500'],
+        ['Body / Body 1', 'body-1', '16 / 24 · 600'],
+        ['Body / Body 3', 'body-3', '16 / 24 · 400'],
+        ['Body / Body 6', 'body-6', '14 / 20 · 400'],
+        ['Button / Button-md', 'button-md', '16 / 24 · 600'],
+        ['Button / Button-sm', 'button-sm', '14 / 20 · 600'],
+        ['Caption / Caption 2', 'caption-2', '14 / 20 · 400'],
+        ['Caption / Caption 5', 'caption-5', '12 / 16 · 400']
+      ];
+      const typeRoot = document.getElementById('type-root');
+      styles.forEach(([label, cls, meta], i) => {
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.flexDirection = 'column';
+        row.style.gap = 'var(--spacing-50)';
+        row.innerHTML = `
+          <div class="meta-row caption-4 mono-num">
+            <span>${label}</span>
+            <span aria-hidden="true">·</span>
+            <span>${meta}</span>
+          </div>
+          <span class="${cls}">Authentic Nigerian cuisine in Lagos</span>`;
+        typeRoot.appendChild(row);
+        if (i < styles.length - 1) {
+          const div = document.createElement('div');
+          div.className = 'divider';
+          typeRoot.appendChild(div);
+        }
+      });
+
+      const matrix = document.getElementById('button-matrix');
+      const types = ['primary', 'secondary', 'tertiary', 'error', 'warning'];
+      const states = [
+        { label: 'Default', cls: '' },
+        { label: 'Hover', cls: 'is-hover' },
+        { label: 'Pressed', cls: 'is-pressed' },
+        { label: 'Focus', cls: 'is-focus' },
+        { label: 'Disabled', cls: 'is-disabled' }
+      ];
+
+      const corner = document.createElement('span');
+      corner.className = 'caption-3';
+      corner.style.color = 'var(--color-text-tertiary)';
+      corner.textContent = 'Type / State';
+      matrix.appendChild(corner);
+      states.forEach((st) => {
+        const th = document.createElement('span');
+        th.className = 'caption-3';
+        th.style.color = 'var(--color-text-secondary)';
+        th.textContent = st.label;
+        matrix.appendChild(th);
+      });
+
+      types.forEach((type) => {
+        const rowLabel = document.createElement('span');
+        rowLabel.className = 'title-4';
+        rowLabel.style.textTransform = 'capitalize';
+        rowLabel.textContent = type;
+        matrix.appendChild(rowLabel);
+
+        states.forEach((st) => {
+          const cell = document.createElement('div');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn btn-${type} button-sm ${st.cls}`;
+          btn.textContent = 'Order now';
+          if (st.label === 'Disabled') btn.disabled = true;
+          cell.appendChild(btn);
+          matrix.appendChild(cell);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

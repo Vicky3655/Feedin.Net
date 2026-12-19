@@ -1,43 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
-<head> 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Feedin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Kablammo&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Feedin.css">
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedin Restaurant</title>
+  <meta name="description" content="Authentic Nigerian and African cuisine in Lagos. Order jollof rice, native soups, swallows, grilled meats, and cold drinks directly via WhatsApp.">
+  <meta property="og:title" content="Feedin Restaurant">
+  <meta property="og:description" content="Authentic Nigerian and African cuisine in Lagos where every meal feels like home.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-    <header>
-        <nav>
-          <div class="logo"><img src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Logo"></div>
-            <div class="links">
-             <a href="Feedin.html" class="active">HOME</a>
-             <a href="menu.html">MENU</a>
-             <a href="about.html">ABOUT</a>
-             <a href="gallery.html">GALLERY</a>
-             <a href="https://wa.link/175p5r">CONTACT</a>
-           </div>
-           <!-- Updated to route to the interactive menu page -->
-           <button class="btn"><a class="butt" href="menu.html">ORDER NOW</a></button>
-        </nav>
-    </header>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link title-1">
+          <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+          <span>Feedin</span>
+        </a>
 
-    <h1>Welcome to <span class="span">Feedin Restaurant</span></h1>
-    <section>
-        <p>Where Every Meal Feels Like Home</p>
-        <h2>Step into a world of rich flavors, vibrant spices, and unforgettable dining experiences.<br> At <span class="span">Feedin Restaurant</span>, we celebrate the heart of African cuisine — from perfectly seasoned jollof rice to golden fried plantains, tender grilled meats, and fresh traditional soups prepared with love.<br></h2>
-        
-        <!-- New Call-to-Action Button to route directly to the interactive menu page -->
-        <div class="hero-cta-container">
-            <button class="btn-hero" onclick="location.href='menu.html'">
-                Explore Menu & Order Now
-            </button>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link title-4 active">Home</a>
+          <a href="menu.html" class="nav-link title-4">Menu</a>
+          <a href="about.html" class="nav-link title-4">About</a>
+          <a href="gallery.html" class="nav-link title-4">Gallery</a>
+          <a href="order.html" class="nav-link title-4">Sign in</a>
         </div>
 
-        <h2 class="quote">Come hungry. Leave happy.</h2>
+        <div class="nav-action-wrap">
+          <a href="menu.html" class="btn btn-primary button-sm">Order now</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+              <line x1="40" y1="128" x2="216" y2="128"/>
+              <line x1="40" y1="64" x2="216" y2="64"/>
+              <line x1="40" y1="192" x2="216" y2="192"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="index.html" class="nav-link title-3 active">Home</a>
+      <a href="menu.html" class="nav-link title-3">Menu</a>
+      <a href="about.html" class="nav-link title-3">About</a>
+      <a href="gallery.html" class="nav-link title-3">Gallery</a>
+      <a href="order.html" class="nav-link title-3">Sign in</a>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="heading-1 hero-heading">Nigerian home cooking<br>Served fresh every day</h1>
+            <p class="body-3 hero-sub">Step into a table of smoky party jollof rice, golden fried plantains, tender grilled meats, and fresh native soups prepared daily in Lagos. Come hungry, leave happy.</p>
+            <div class="hero-actions">
+              <a href="menu.html" class="btn btn-primary btn-lg button-md">
+                <span>Explore menu</span>
+                <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128"/>
+                  <polyline points="144 56 216 128 144 200"/>
+                </svg>
+              </a>
+              <a href="https://wa.link/175p5r" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg button-md">Contact kitchen</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img src="Welcome.jpg" alt="Plated Nigerian dish with swallow and rich native soup from Feedin" referrerPolicy="no-referrer" data-fallback>
+          </div>
+        </div>
+
+        <div class="metrics-strip" aria-label="Kitchen highlights">
+          <div class="metric-item">
+            <span class="heading-4 mono-num">29</span>
+            <span class="caption-2" style="color: var(--color-text-secondary);">Dishes across 7 categories</span>
+          </div>
+          <div class="metric-item">
+            <span class="heading-4 mono-num">₦600</span>
+            <span class="caption-2" style="color: var(--color-text-secondary);">Starting price for sides and swallows</span>
+          </div>
+          <div class="metric-item">
+            <span class="heading-4 mono-num">10am</span>
+            <span class="caption-2" style="color: var(--color-text-secondary);">Kitchen opens weekdays in Lagos</span>
+          </div>
+          <div class="metric-item">
+            <span class="heading-4 mono-num">2 min</span>
+            <span class="caption-2" style="color: var(--color-text-secondary);">Direct order checkout on WhatsApp</span>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <h2 class="heading-2">Featured dishes from our kitchen</h2>
+            <p class="body-3" style="color: var(--color-text-secondary);">Popular plates ordered daily for lunch, family dinners, and weekend gatherings.</p>
+          </div>
+          <a href="menu.html" class="btn btn-tertiary button-sm">View full menu</a>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card card-interactive bento-lead">
+            <div class="card-media">
+              <img src="image 9.png" alt="Complete chicken jollof rice platter from Feedin" referrerPolicy="no-referrer" data-fallback>
+            </div>
+            <div class="card-meta-stack">
+              <div class="meta-row caption-4">
+                <span>Rice and pasta</span>
+                <span aria-hidden="true">·</span>
+                <span>Served daily</span>
+              </div>
+              <h3 class="title-1">Jollof Rice</h3>
+              <p class="body-6" style="color: var(--color-text-secondary);">Smoky party style long grain rice simmered with blended tomatoes, red bell peppers, thyme, and bay leaf.</p>
+            </div>
+            <div class="card-foot-row">
+              <span class="title-2 mono-num" style="color: var(--color-text-info);">₦2,500</span>
+              <button type="button" class="btn btn-primary button-sm" onclick="addToCart('Jollof Rice', 2500)">Add to bag</button>
+            </div>
+          </article>
+
+          <div class="bento-stack">
+            <article class="card card-interactive bento-sub">
+              <div class="card-media">
+                <img src="image 8.png" alt="Peppered Egusi Soup served hot" referrerPolicy="no-referrer" data-fallback>
+              </div>
+              <div class="card-meta-stack">
+                <div class="meta-row caption-5">
+                  <span>Vegetable soups</span>
+                </div>
+                <h3 class="title-2">Egusi Soup</h3>
+                <p class="body-6" style="color: var(--color-text-secondary);">Ground melon seeds cooked in palm oil with leafy greens and native spices.</p>
+                <div class="card-foot-row">
+                  <span class="title-3 mono-num" style="color: var(--color-text-info);">₦4,500</span>
+                  <button type="button" class="btn btn-secondary button-sm" onclick="addToCart('Egusi Soup', 4500)">Add</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-interactive bento-sub">
+              <div class="card-media">
+                <img src="image 6.png" alt="Fresh fisherman soup rich with seafood" referrerPolicy="no-referrer" data-fallback>
+              </div>
+              <div class="card-meta-stack">
+                <div class="meta-row caption-5">
+                  <span>Meat rich soups</span>
+                </div>
+                <h3 class="title-2">Fisherman Soup</h3>
+                <p class="body-6" style="color: var(--color-text-secondary);">Coastal broth brimming with fresh fish and warm pepper notes.</p>
+                <div class="card-foot-row">
+                  <span class="title-3 mono-num" style="color: var(--color-text-info);">₦6,000</span>
+                  <button type="button" class="btn btn-secondary button-sm" onclick="addToCart('Fisherman Soup', 6000)">Add</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-interactive bento-sub">
+              <div class="card-media">
+                <img src="glass-red-drink-with-mint-leaves-pipe (2).jpg" alt="Chilled glass of red Zobo drink with mint leaves" referrerPolicy="no-referrer" data-fallback>
+              </div>
+              <div class="card-meta-stack">
+                <div class="meta-row caption-5">
+                  <span>Chilled drinks</span>
+                </div>
+                <h3 class="title-2">Zobo</h3>
+                <p class="body-6" style="color: var(--color-text-secondary);">Brewed hibiscus infused with pineapple, ginger, and fresh mint.</p>
+                <div class="card-foot-row">
+                  <span class="title-3 mono-num" style="color: var(--color-text-info);">₦800</span>
+                  <button type="button" class="btn btn-secondary button-sm" onclick="addToCart('Zobo', 800)">Add</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-media">
+            <img src="image 12.png" alt="Freshly cooked Nigerian vegetable soup" referrerPolicy="no-referrer" data-fallback>
+          </div>
+          <div class="split-copy">
+            <h2 class="heading-2">Crafted from traditional<br>family recipes</h2>
+            <p class="body-3" style="color: var(--color-text-secondary);">At Feedin, food is a gathering of culture, warmth, and honest flavor. We prepare every pot from scratch using time honored methods, from smoky party jollof to steaming bowls of Edikaikong, Ofe Nsala, and freshly pounded yam.</p>
+            <div class="hero-actions">
+              <a href="about.html" class="btn btn-secondary button-md">Read our story</a>
+              <a href="gallery.html" class="btn btn-tertiary button-md">View gallery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="divider"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-link title-1">
+            <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+            <span>Feedin</span>
+          </a>
+          <p class="body-6" style="color: var(--color-text-secondary); max-width: 280px;">Authentic Nigerian flavor cooked fresh every day in Lagos.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Pages</h3>
+          <ul class="footer-list">
+            <li><a class="footer-link body-6" href="index.html">Home</a></li>
+            <li><a class="footer-link body-6" href="menu.html">Menu</a></li>
+            <li><a class="footer-link body-6" href="about.html">About</a></li>
+            <li><a class="footer-link body-6" href="gallery.html">Gallery</a></li>
+            <li><a class="footer-link body-6" href="foundations.html">Design system</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Contact</h3>
+          <ul class="footer-list body-6" style="color: var(--color-text-secondary);">
+            <li>Lagos, Nigeria</li>
+            <li class="mono-num">+234 800 000 0000</li>
+            <li><a class="footer-link" href="mailto:info@feedin.com">info@feedin.com</a></li>
+            <li><a class="footer-link" href="https://wa.link/175p5r" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Opening hours</h3>
+          <ul class="footer-list body-6" style="color: var(--color-text-secondary);">
+            <li>Mon to Fri: 10am to 10pm</li>
+            <li>Sat to Sun: 12pm to 11pm</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-bottom">
+        <p class="caption-2" style="color: var(--color-text-tertiary);">2026 Feedin Restaurant. All rights reserved.</p>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-opt caption-3" data-theme-opt="dark" aria-pressed="true">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <path d="M216.7,152.6A91.9,91.9,0,0,1,103.4,39.3h0A92,92,0,1,0,216.7,152.6Z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-opt caption-3" data-theme-opt="light" aria-pressed="false">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <circle cx="128" cy="128" r="60"/>
+              <line x1="128" y1="36" x2="128" y2="16"/>
+              <line x1="128" y1="220" x2="128" y2="240"/>
+              <line x1="36" y1="128" x2="16" y2="128"/>
+              <line x1="220" y1="128" x2="240" y2="128"/>
+            </svg>
+            <span>Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Cart Drawer (accessible immediately when adding featured dishes) -->
+  <div id="cart-backdrop" class="cart-backdrop" aria-hidden="true"></div>
+  <aside id="cart-sidebar" class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="cart-head">
+      <h2 class="title-1">Your bag (<span class="cart-count mono-num">0</span>)</h2>
+      <button type="button" class="btn btn-tertiary btn-xsm" onclick="Feedin.setCartOpen(false)" aria-label="Close bag">
+        <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+          <line x1="200" y1="56" x2="56" y2="200"/>
+          <line x1="200" y1="200" x2="56" y2="56"/>
+        </svg>
+      </button>
+    </div>
+    <div class="divider"></div>
+    <div id="cart-items-container" class="cart-body"></div>
+    <div class="divider"></div>
+    <div class="cart-foot">
+      <div class="cart-summary-row">
+        <span class="body-3" style="color: var(--color-text-secondary);">Subtotal</span>
+        <span id="cart-total-price" class="title-1 mono-num">₦0</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-lg button-md" onclick="checkoutOrder()" style="width: 100%;">Place order via WhatsApp</button>
+      <button type="button" class="btn btn-tertiary button-sm" onclick="Feedin.clearCart()" style="width: 100%;">Clear bag</button>
+    </div>
+  </aside>
 </body>
 </html>

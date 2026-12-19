@@ -1,261 +1,329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feedin.net</title>
+  <title>Gallery | Feedin Restaurant</title>
+  <meta name="description" content="Browse photography from Feedin Restaurant featuring jollof rice, native soups, snacks, and our team.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Kablammo&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="gallery.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-  
-  <header>
-        <nav>
-          <div class="logo"><img src = "ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Logo"></div>
-            <div class="links">
-             <a href="index.html">HOME</a>
-             <a href="menu.html">MENU</a>
-             <a href="about.html">ABOUT</a>
-             <a href="gallery.html">GALLERY</a>
-             <a href="">CONTACT</a>
-           </div>
-        </nav>
-    <h1> Feedin Gallery</h1>
-    <p>Our Resort Layout</p>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link title-1">
+          <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+          <span>Feedin</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html" class="nav-link title-4">Home</a>
+          <a href="menu.html" class="nav-link title-4">Menu</a>
+          <a href="about.html" class="nav-link title-4">About</a>
+          <a href="gallery.html" class="nav-link title-4 active">Gallery</a>
+          <a href="order.html" class="nav-link title-4">Sign in</a>
+        </div>
+
+        <div class="nav-action-wrap">
+          <a href="menu.html" class="btn btn-primary button-sm">Order now</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+              <line x1="40" y1="128" x2="216" y2="128"/>
+              <line x1="40" y1="64" x2="216" y2="64"/>
+              <line x1="40" y1="192" x2="216" y2="192"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="index.html" class="nav-link title-3">Home</a>
+      <a href="menu.html" class="nav-link title-3">Menu</a>
+      <a href="about.html" class="nav-link title-3">About</a>
+      <a href="gallery.html" class="nav-link title-3 active">Gallery</a>
+      <a href="order.html" class="nav-link title-3">Sign in</a>
+    </div>
+    <div class="divider"></div>
   </header>
 
-  
-  <div class="search-container">
-    <input type="text" class="search-box" placeholder="Search for images..." id="searchInput">
-  </div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <h1 class="heading-1 hero-heading">Feedin gallery</h1>
+            <p class="body-3 hero-sub">A look inside our kitchen, signature dishes, chilled drinks, and the team behind every plate.</p>
+          </div>
+        </div>
 
-  <div class="masonry-gallery">
-    
-    <div class="masonry-item" onclick="openModal(0)">
-      <img src="image 3.png" alt="Exotic Jollof Rice">
-      <div class="image-info">
-        <h3>Exotic Jollof Rice</h3>
-        <p>Photography</p>
+        <div class="gallery-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Filter gallery photos">
+            <button type="button" class="filter-tab button-sm active" role="tab" aria-selected="true" data-cat="all">All photos</button>
+            <button type="button" class="filter-tab button-sm" role="tab" aria-selected="false" data-cat="rice">Rice</button>
+            <button type="button" class="filter-tab button-sm" role="tab" aria-selected="false" data-cat="soups">Soups</button>
+            <button type="button" class="filter-tab button-sm" role="tab" aria-selected="false" data-cat="sides">Sides and drinks</button>
+            <button type="button" class="filter-tab button-sm" role="tab" aria-selected="false" data-cat="team">Team and brand</button>
+          </div>
+
+          <div class="input-wrap gallery-search">
+            <span class="input-leading">
+              <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+                <circle cx="116" cy="116" r="84"/>
+                <line x1="175.4" y1="175.4" x2="224" y2="224"/>
+              </svg>
+            </span>
+            <input type="text" id="searchInput" class="input has-leading" placeholder="Search dishes or categories" aria-label="Search gallery images">
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="empty-state" id="galleryEmpty">
+          <svg class="icon icon-lg" viewBox="0 0 256 256" aria-hidden="true" style="color: var(--color-icon-subtle);">
+            <circle cx="116" cy="116" r="84"/>
+            <line x1="175.4" y1="175.4" x2="224" y2="224"/>
+          </svg>
+          <p class="title-2">No matching photos found</p>
+          <p class="body-6" style="color: var(--color-text-secondary);">Try searching for jollof, soup, snacks, or clear your filter.</p>
+          <button type="button" class="btn btn-secondary button-sm" id="resetGalleryBtn">Reset filters</button>
+        </div>
       </div>
-    </div>
+    </section>
+  </main>
 
-    
-    <div class="masonry-item" onclick="openModal(1)">
-      <img src="image 4.png" alt="Simple Jollof rice">
-      <div class="image-info">
-        <h3>Simple Jollof rice</h3>
-        <p>Photography</p>
+  <div class="lightbox" id="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-panel">
+      <div class="lightbox-img-wrap">
+        <img id="modalImg" src="" alt="" referrerPolicy="no-referrer">
       </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(2)">
-      <img src="image 6.png" alt="Vegetable sauce">
-      <div class="image-info">
-        <h3>Vegetable sauce</h3>
-        <p>Photography</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(3)">
-      <img src="image 8.png" alt="Peppered Egusi Soup">
-      <div class="image-info">
-        <h3>Peppered Egusi Soup</h3>
-        <p>Photography</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(4)">
-      <img src="image 9.png" alt="Complete Chicken Jollof rice">
-      <div class="image-info">
-        <h3>Complete Chicken Jollof rice</h3>
-        <p>Photography</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(5)">
-      <img src="image 10.png" alt="Chicken souced Jollof rice">
-      <div class="image-info">
-        <h3>Chicken souced Jollof rice</h3>
-        <p>Photography</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(6)">
-      <img src="image 11.png" alt="Vegetable soup">
-      <div class="image-info">
-        <h3>Vegetable soup</h3>
-        <p>Sticker Available</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(7)">
-      <img src="Property 1=Default.png" alt="Flavoured Jollof rice">
-      <div class="image-info">
-        <h3>Flavoured Jollof rice</h3>
-        <p>Photography</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(8)">
-      <img src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Logo transparent">
-      <div class="image-info">
-        <h3>Logo Transparent</h3>
-        <p>Stickers Available</p>
-      </div>
-    </div>
-
-  
-    <div class="masonry-item" onclick="openModal(9)">
-      <img src="IMG_7215.jpg" alt="CEO Chime Victor">
-      <div class="image-info">
-        <h3>CEO Feedin</h3>
-        <p>Photography</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(10)">
-      <img src="Property 1=Variant4.png" alt="Snacks">
-      <div class="image-info">
-        <h3>Snacks</h3>
-        <p>Photography</p>
-      </div>
-    </div>
-
-    
-    <div class="masonry-item" onclick="openModal(11)">
-      <img src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Logo">
-      <div class="image-info">
-        <h3>Logo</h3>
-        <p>Photography</p>
+      <div class="lightbox-foot">
+        <div>
+          <h2 id="modalTitle" class="title-1"></h2>
+          <p id="modalCategory" class="caption-2" style="color: var(--color-text-secondary);"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary button-sm" id="prevImgBtn" aria-label="Previous image">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <polyline points="160 208 80 128 160 48"/>
+            </svg>
+            <span>Previous</span>
+          </button>
+          <button type="button" class="btn btn-secondary button-sm" id="nextImgBtn" aria-label="Next image">
+            <span>Next</span>
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <polyline points="96 48 176 128 96 208"/>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-tertiary button-sm" id="closeModalBtn" aria-label="Close preview">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <line x1="200" y1="56" x2="56" y2="200"/>
+              <line x1="200" y1="200" x2="56" y2="56"/>
+            </svg>
+            <span>Close</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  
-  <div class="modal" id="modal">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <span class="nav-arrow prev" onclick="changeImage(-1)">&#10094;</span>
-    <span class="nav-arrow next" onclick="changeImage(1)">&#10095;</span>
-    <div class="modal-content">
-      <img id="modalImg" src="" alt="">
-      <div class="modal-info">
-        <h2 id="modalTitle"></h2>
-        <p id="modalCategory"></p>
+  <div class="divider"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-link title-1">
+            <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+            <span>Feedin</span>
+          </a>
+          <p class="body-6" style="color: var(--color-text-secondary); max-width: 280px;">Authentic Nigerian flavor cooked fresh every day in Lagos.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Pages</h3>
+          <ul class="footer-list">
+            <li><a class="footer-link body-6" href="index.html">Home</a></li>
+            <li><a class="footer-link body-6" href="menu.html">Menu</a></li>
+            <li><a class="footer-link body-6" href="about.html">About</a></li>
+            <li><a class="footer-link body-6" href="gallery.html">Gallery</a></li>
+            <li><a class="footer-link body-6" href="foundations.html">Design system</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Contact</h3>
+          <ul class="footer-list body-6" style="color: var(--color-text-secondary);">
+            <li>Lagos, Nigeria</li>
+            <li class="mono-num">+234 800 000 0000</li>
+            <li><a class="footer-link" href="mailto:info@feedin.com">info@feedin.com</a></li>
+            <li><a class="footer-link" href="https://wa.link/175p5r" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="title-4">Opening hours</h3>
+          <ul class="footer-list body-6" style="color: var(--color-text-secondary);">
+            <li>Mon to Fri: 10am to 10pm</li>
+            <li>Sat to Sun: 12pm to 11pm</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-bottom">
+        <p class="caption-2" style="color: var(--color-text-tertiary);">2026 Feedin Restaurant. All rights reserved.</p>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-opt caption-3" data-theme-opt="dark" aria-pressed="true">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <path d="M216.7,152.6A91.9,91.9,0,0,1,103.4,39.3h0A92,92,0,1,0,216.7,152.6Z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-opt caption-3" data-theme-opt="light" aria-pressed="false">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <circle cx="128" cy="128" r="60"/>
+              <line x1="128" y1="36" x2="128" y2="16"/>
+              <line x1="128" y1="220" x2="128" y2="240"/>
+              <line x1="36" y1="128" x2="16" y2="128"/>
+              <line x1="220" y1="128" x2="240" y2="128"/>
+            </svg>
+            <span>Light</span>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+  </footer>
 
   <script>
-    const images = [
-      { src: 'image 3.png', title: 'Exotic Jollof rice', category: 'Photography' },
-      { src: 'image 4.png', title: 'simple Jollof rice', category: 'Photography' },
-      { src: 'image 6.png', title: 'Vegetable sauce', category: 'Photography' },
-      { src: 'image 8.png', title: 'Peppered Egusi Soup', category: 'Photography' },
-      { src: 'image 9.png', title: 'Complete Chicken Jollof rice', category: 'Photography' },
-      { src: 'image 10.png', title: 'Chicken sauced Jollof rice', category: 'Photography' },
-      { src: 'image 11.png', title: 'Vegetable Soup', category: 'Sticker Available' },
-      { src: 'Property 1=Default.png', title: 'Flavoured Jollof rice', category: 'Photography' },
-      { src: 'ChatGPT Image Feb 16, 2026, 01_21_09 PM.png', title: 'Logo Transparent', category: 'Stickers Available' },
-      { src: 'IMG_7215.jpg', title: 'CEO Feedin', category: 'Photography' },
-      { src: 'Property 1=Variant4.png', title: 'Snacks', category: 'Photography' },
-      { src: 'ChatGPT Image Feb 16, 2026, 01_15_31 PM.png', title: 'Logo', category: 'Photography' }
-    ];
+    (function () {
+      const photos = [
+        { src: 'image 9.png', title: 'Complete chicken jollof rice', category: 'Rice · Photography', cat: 'rice', wide: true },
+        { src: 'image 3.png', title: 'Exotic jollof rice', category: 'Rice · Photography', cat: 'rice' },
+        { src: 'image 4.png', title: 'Classic jollof rice', category: 'Rice · Photography', cat: 'rice' },
+        { src: 'image 6.png', title: 'Vegetable sauce and seafood', category: 'Soups · Photography', cat: 'soups' },
+        { src: 'image 8.png', title: 'Peppered egusi soup', category: 'Soups · Photography', cat: 'soups' },
+        { src: 'image 11.png', title: 'Green vegetable soup', category: 'Soups · Sticker available', cat: 'soups' },
+        { src: 'image 12.png', title: 'Traditional vegetable pot', category: 'Soups · Photography', cat: 'soups' },
+        { src: 'Property 1=Default.png', title: 'Flavoured jollof rice', category: 'Rice · Photography', cat: 'rice' },
+        { src: 'Property 1=Variant4.png', title: 'Snacks and fried sides', category: 'Sides · Photography', cat: 'sides' },
+        { src: 'glass-red-drink-with-mint-leaves-pipe (2).jpg', title: 'Chilled house zobo', category: 'Drinks · Photography', cat: 'sides' },
+        { src: 'IMG_7215.jpg', title: 'Chime Victor, founder', category: 'Team · Portrait', cat: 'team' },
+        { src: 'ChatGPT Image Feb 16, 2026, 01_21_09 PM.png', title: 'Feedin emblem', category: 'Brand · Mark', cat: 'team' }
+      ];
 
-    let currentIndex = 0;
-
-    function openModal(index) {
-      currentIndex = index;
+      const grid = document.getElementById('galleryGrid');
+      const emptyState = document.getElementById('galleryEmpty');
+      const searchInput = document.getElementById('searchInput');
+      const filterTabs = document.querySelectorAll('.filter-tab');
       const modal = document.getElementById('modal');
       const modalImg = document.getElementById('modalImg');
       const modalTitle = document.getElementById('modalTitle');
       const modalCategory = document.getElementById('modalCategory');
 
-      modal.classList.add('show');
-      modalImg.src = images[index].src;
-      modalTitle.textContent = images[index].title;
-      modalCategory.textContent = images[index].category;
-    }
+      let activeCategory = 'all';
+      let visiblePhotos = photos.slice();
+      let currentIndex = 0;
 
-    function closeModal() {
-      document.getElementById('modal').classList.remove('show');
-    }
+      function render() {
+        const term = searchInput.value.trim().toLowerCase();
+        searchInput.classList.toggle('is-filled', term.length > 0);
+        visiblePhotos = photos.filter((p) => {
+          const catMatch = activeCategory === 'all' || p.cat === activeCategory;
+          const textMatch = !term || p.title.toLowerCase().includes(term) || p.category.toLowerCase().includes(term);
+          return catMatch && textMatch;
+        });
 
-    function changeImage(direction) {
-      currentIndex += direction;
-      if (currentIndex < 0) currentIndex = images.length - 1;
-      if (currentIndex >= images.length) currentIndex = 0;
-      openModal(currentIndex);
-    }
-
-    // Search functionality
-    document.getElementById('searchInput').addEventListener('input', function(e) {
-      const searchTerm = e.target.value.toLowerCase();
-      const items = document.querySelectorAll('.masonry-item');
-      
-      items.forEach(item => {
-        const title = item.querySelector('h3').textContent.toLowerCase();
-        const category = item.querySelector('p').textContent.toLowerCase();
-        
-        if (title.includes(searchTerm) || category.includes(searchTerm)) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
+        grid.innerHTML = '';
+        if (visiblePhotos.length === 0) {
+          emptyState.classList.add('visible');
+          return;
         }
+        emptyState.classList.remove('visible');
+
+        visiblePhotos.forEach((photo, idx) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'card gallery-card' + (photo.wide && activeCategory === 'all' && !term ? ' span-two' : '');
+          card.style.textAlign = 'left';
+          card.innerHTML = `
+            <div class="card-media">
+              <img src="${photo.src}" alt="${photo.title}" referrerPolicy="no-referrer" loading="lazy">
+            </div>
+            <div class="card-meta-stack">
+              <h3 class="title-3" style="color: var(--color-text-primary);">${photo.title}</h3>
+              <p class="caption-4" style="color: var(--color-text-tertiary);">${photo.category}</p>
+            </div>`;
+          card.addEventListener('click', () => openModal(idx));
+          grid.appendChild(card);
+        });
+      }
+
+      function openModal(idx) {
+        currentIndex = idx;
+        const p = visiblePhotos[currentIndex];
+        if (!p) return;
+        modalImg.src = p.src;
+        modalImg.alt = p.title;
+        modalTitle.textContent = p.title;
+        modalCategory.textContent = p.category;
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      function stepModal(delta) {
+        if (visiblePhotos.length === 0) return;
+        currentIndex = (currentIndex + delta + visiblePhotos.length) % visiblePhotos.length;
+        openModal(currentIndex);
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.getAttribute('data-cat');
+          filterTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          render();
+        });
       });
-    });
+
+      searchInput.addEventListener('input', render);
+      document.getElementById('resetGalleryBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        activeCategory = 'all';
+        filterTabs.forEach((t) => {
+          const active = t.getAttribute('data-cat') === 'all';
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        render();
+      });
+
+      document.getElementById('prevImgBtn').addEventListener('click', () => stepModal(-1));
+      document.getElementById('nextImgBtn').addEventListener('click', () => stepModal(1));
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') stepModal(-1);
+        if (e.key === 'ArrowRight') stepModal(1);
+      });
+
+      render();
+    })();
   </script>
-
-  <footer class="footer">
-  <div class="footer-container">
-
-
-    <div class="footer-brand">
-      <h2>Feedin</h2>
-      <p>Authentic Flavor. Every Bite.</p>
-    </div>
-
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="Feedin.html">Home</a></li>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
-
-    
-    <div class="contact">
-      <h3>Contact</h3>
-      <p> Lagos, Nigeria</p>
-      <p>+234 800 000 0000</p>
-      <p> info@feedin.com</p>
-    </div>
-
-
-    <div class="hours">
-      <h3>Opening Hours</h3>
-      <p>Mon - Fri: 10am - 10pm</p>
-      <p>Sat - Sun: 12pm - 11pm</p>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2026 Feedin. All Rights Reserved.</p>
-  </div>
-</footer>
-
-
 </body>
 </html>

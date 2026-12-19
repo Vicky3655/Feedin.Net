@@ -1,140 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feedin — Login</title>
-  <link rel="stylesheet" href="order.css">
+  <title>Sign in | Feedin Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-
-  <!-- Site Header / Logo -->
   <header class="site-header">
-    <img src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin Logo"
-         onerror="this.style.display='none'; document.getElementById('brand').style.display='block'">
-    <div id="brand" class="brand-fallback">Feedin</div>
-  </header>
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link title-1">
+          <img class="brand-logo" src="ChatGPT Image Feb 16, 2026, 01_21_09 PM.png" alt="Feedin logo" referrerPolicy="no-referrer" data-fallback>
+          <span>Feedin</span>
+        </a>
 
-  <div class="card">
-    <h1 class="page-title">Welcome Back</h1>
-    <p class="page-subtitle">Sign in to your Feedin account</p>
-
-    <form id="login-form" novalidate>
-
-      <!-- Email -->
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <div class="input-wrap">
-          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
-          <span class="input-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-          </span>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link title-4">Home</a>
+          <a href="menu.html" class="nav-link title-4">Menu</a>
+          <a href="about.html" class="nav-link title-4">About</a>
+          <a href="gallery.html" class="nav-link title-4">Gallery</a>
+          <a href="order.html" class="nav-link title-4 active">Sign in</a>
         </div>
-        <span class="error-msg" id="email-error">Please enter a valid email address.</span>
-      </div>
 
-      <!-- Password -->
-      <div class="form-group">
-        <div class="label-row">
-          <label for="password">Password</label>
-          <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
-        </div>
-        <div class="input-wrap">
-          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
-          <span class="input-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3-9H9V6a3 3 0 0 1 6 0v2z"/>
-            </svg>
-          </span>
-          <button type="button" class="eye-toggle" id="toggle-pw" aria-label="Toggle password">
-            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+        <div class="nav-action-wrap">
+          <a href="menu.html" class="btn btn-primary button-sm">Order now</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+              <line x1="40" y1="128" x2="216" y2="128"/>
+              <line x1="40" y1="64" x2="216" y2="64"/>
+              <line x1="40" y1="192" x2="216" y2="192"/>
             </svg>
           </button>
         </div>
-        <span class="error-msg" id="pass-error">Password is required.</span>
+      </nav>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="index.html" class="nav-link title-3">Home</a>
+      <a href="menu.html" class="nav-link title-3">Menu</a>
+      <a href="about.html" class="nav-link title-3">About</a>
+      <a href="gallery.html" class="nav-link title-3">Gallery</a>
+      <a href="order.html" class="nav-link title-3 active">Sign in</a>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="heading-4">Welcome back</h1>
+        <p class="body-6" style="color: var(--color-text-secondary);">Sign in to your Feedin account to continue ordering.</p>
       </div>
 
-      <!-- Remember -->
-      <div class="checkbox-wrap">
-        <input type="checkbox" id="remember" name="remember">
-        <label for="remember">Keep me signed in</label>
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="email" class="field-label title-4">Email address</label>
+          <div class="input-wrap">
+            <span class="input-leading">
+              <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+                <rect x="32" y="56" width="192" height="144" rx="8"/>
+                <polyline points="224 56 128 144 32 56"/>
+              </svg>
+            </span>
+            <input type="email" id="email" name="email" class="input has-leading" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <span class="field-error caption-4" id="email-error" role="alert">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <circle cx="128" cy="128" r="96"/>
+              <line x1="128" y1="80" x2="128" y2="136"/>
+              <circle cx="128" cy="172" r="6" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Please enter a valid email address.</span>
+          </span>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="password" class="field-label title-4">Password</label>
+            <a href="forgot-password.html" class="inline-link caption-1">Forgot password?</a>
+          </div>
+          <div class="input-wrap">
+            <span class="input-leading">
+              <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+                <rect x="40" y="88" width="176" height="128" rx="8"/>
+                <path d="M92,88V52a36,36,0,0,1,72,0V88"/>
+              </svg>
+            </span>
+            <input type="password" id="password" name="password" class="input has-leading has-trailing" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="input-trailing" id="toggle-pw" aria-label="Show password">
+              <svg id="eye-icon" class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+                <path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Z"/>
+                <circle cx="128" cy="128" r="40"/>
+              </svg>
+            </button>
+          </div>
+          <span class="field-error caption-4" id="pass-error" role="alert">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <circle cx="128" cy="128" r="96"/>
+              <line x1="128" y1="80" x2="128" y2="136"/>
+              <circle cx="128" cy="172" r="6" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Password is required.</span>
+          </span>
+        </div>
+
+        <label class="checkbox-row" for="remember">
+          <input type="checkbox" id="remember" name="remember">
+          <span class="body-6" style="color: var(--color-text-secondary);">Keep me signed in on this device</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-lg button-md" id="submit-btn" style="width: 100%;">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Sign in</span>
+        </button>
+      </form>
+
+      <div class="divider"></div>
+
+      <p class="body-6" style="text-align: center; color: var(--color-text-secondary);">
+        New to Feedin? <a href="register.html" class="inline-link body-4">Create an account</a>
+      </p>
+    </div>
+  </main>
+
+  <div class="divider"></div>
+
+  <footer class="site-footer" style="padding-top: var(--spacing-400);">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <p class="caption-2" style="color: var(--color-text-tertiary);">2026 Feedin Restaurant. All rights reserved.</p>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-opt caption-3" data-theme-opt="dark" aria-pressed="true">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <path d="M216.7,152.6A91.9,91.9,0,0,1,103.4,39.3h0A92,92,0,1,0,216.7,152.6Z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-opt caption-3" data-theme-opt="light" aria-pressed="false">
+            <svg class="icon icon-sm" viewBox="0 0 256 256" aria-hidden="true">
+              <circle cx="128" cy="128" r="60"/>
+              <line x1="128" y1="36" x2="128" y2="16"/>
+              <line x1="128" y1="220" x2="128" y2="240"/>
+              <line x1="36" y1="128" x2="16" y2="128"/>
+              <line x1="220" y1="128" x2="240" y2="128"/>
+            </svg>
+            <span>Light</span>
+          </button>
+        </div>
       </div>
-
-      <!-- Submit -->
-      <button type="submit" class="btn-primary" id="submit-btn">
-        <span class="btn-text">Sign In</span>
-        <div class="spinner"></div>
-      </button>
-
-    </form>
-
-    <p class="footer-text">Don't have an account? <a href="register.html">Register for free</a></p>
-  </div>
-
-  <div class="toast" id="toast"></div>
+    </div>
+  </footer>
 
   <script>
-    const eyeOpen   = `<path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>`;
-    const eyeClosed = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-5 0-9.27-3.11-11-7a10.08 10.08 0 0 1 2.26-3.47M9.9 4.24A9.12 9.12 0 0 1 12 4c5 0 9.27 3.11 11 7a10.12 10.12 0 0 1-1.67 2.68M1 1l22 22M6.34 6.34A7 7 0 0 0 12 19a7 7 0 0 0 5.66-12.66"/>`;
+    (function () {
+      const eyeOpen = '<path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Z"/><circle cx="128" cy="128" r="40"/>';
+      const eyeClosed = '<line x1="48" y1="40" x2="208" y2="216"/><path d="M154.9,157.6A39.9,39.9,0,0,1,128,168a40,40,0,0,1-26.9-69.6"/><path d="M128,56c80,0,112,72,112,72a183.7,183.7,0,0,1-30.8,43.1"/><path d="M46.8,84.9A183.7,183.7,0,0,0,16,128s32,72,112,72a120.7,120.7,0,0,0,46.7-9.2"/>';
 
-    document.getElementById('toggle-pw').addEventListener('click', () => {
-      const inp = document.getElementById('password');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-      document.getElementById('eye-icon').innerHTML = inp.type === 'text' ? eyeClosed : eyeOpen;
-    });
+      const pwInput = document.getElementById('password');
+      const emailInput = document.getElementById('email');
+      const togglePw = document.getElementById('toggle-pw');
 
-    function showToast(msg, type = '') {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.className = 'toast ' + type; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    }
+      togglePw.addEventListener('click', () => {
+        const show = pwInput.type === 'password';
+        pwInput.type = show ? 'text' : 'password';
+        togglePw.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        document.getElementById('eye-icon').innerHTML = show ? eyeClosed : eyeOpen;
+      });
 
-    function markError(id, errId, msg) {
-      document.getElementById(id).classList.add('invalid');
-      document.getElementById(id).classList.remove('valid');
-      const e = document.getElementById(errId);
-      e.textContent = msg; e.classList.add('visible');
-    }
+      [emailInput, pwInput].forEach((inp) => {
+        inp.addEventListener('input', () => inp.classList.toggle('is-filled', inp.value.length > 0));
+      });
 
-    function markValid(id, errId) {
-      document.getElementById(id).classList.remove('invalid');
-      document.getElementById(id).classList.add('valid');
-      document.getElementById(errId).classList.remove('visible');
-    }
+      function setError(inp, errId, msg) {
+        inp.classList.add('is-error');
+        inp.classList.remove('is-valid');
+        const err = document.getElementById(errId);
+        err.querySelector('span').textContent = msg;
+        err.classList.add('visible');
+      }
 
-    document.getElementById('email').addEventListener('blur', function() {
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)
-        ? markValid('email','email-error')
-        : markError('email','email-error','Please enter a valid email address.');
-    });
+      function setValid(inp, errId) {
+        inp.classList.remove('is-error');
+        inp.classList.add('is-valid');
+        document.getElementById(errId).classList.remove('visible');
+      }
 
-    document.getElementById('password').addEventListener('blur', function() {
-      this.value ? markValid('password','pass-error') : markError('password','pass-error','Password is required.');
-    });
+      emailInput.addEventListener('blur', () => {
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())
+          ? setValid(emailInput, 'email-error')
+          : setError(emailInput, 'email-error', 'Please enter a valid email address.');
+      });
 
-    document.getElementById('login-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const pw    = document.getElementById('password').value;
-      let ok = true;
+      pwInput.addEventListener('blur', () => {
+        pwInput.value
+          ? setValid(pwInput, 'pass-error')
+          : setError(pwInput, 'pass-error', 'Password is required.');
+      });
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { markError('email','email-error','Please enter a valid email address.'); ok = false; }
-      else markValid('email','email-error');
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let ok = true;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+          setError(emailInput, 'email-error', 'Please enter a valid email address.');
+          ok = false;
+        } else {
+          setValid(emailInput, 'email-error');
+        }
+        if (!pwInput.value) {
+          setError(pwInput, 'pass-error', 'Password is required.');
+          ok = false;
+        } else {
+          setValid(pwInput, 'pass-error');
+        }
+        if (!ok) return;
 
-      if (!pw) { markError('password','pass-error','Password is required.'); ok = false; }
-      else markValid('password','pass-error');
-
-      if (!ok) return;
-
-      const btn = document.getElementById('submit-btn');
-      btn.classList.add('loading');
-      await new Promise(r => setTimeout(r, 1600));
-      btn.classList.remove('loading');
-      showToast('✓ Login successful! Redirecting…', 'success');
-    });
+        const btn = document.getElementById('submit-btn');
+        btn.classList.add('loading');
+        await new Promise((r) => setTimeout(r, 900));
+        btn.classList.remove('loading');
+        showToast('Signed in successfully', 'success');
+      });
+    })();
   </script>
 </body>
 </html>
