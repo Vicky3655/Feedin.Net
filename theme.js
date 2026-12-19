@@ -274,12 +274,29 @@
 
     const menuBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-drawer');
+    const closeMobileDrawer = () => {
+      if (drawer && menuBtn) {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    };
     if (menuBtn && drawer) {
       menuBtn.addEventListener('click', () => {
         const isOpen = drawer.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       });
+      drawer.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileDrawer);
+      });
     }
+
+    document.querySelectorAll('.filter-bar .filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (window.innerWidth <= 768 && typeof tab.scrollIntoView === 'function') {
+          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    });
 
     const backdrop = document.getElementById('cart-backdrop');
     if (backdrop) {
@@ -288,6 +305,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeMobileDrawer();
         setCartOpen(false);
         const lb = document.getElementById('modal');
         if (lb && lb.classList.contains('open')) lb.classList.remove('open');
